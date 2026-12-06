@@ -80,7 +80,7 @@ render();
 </script><style>#sb{position:fixed;left:0;right:0;bottom:0;background:#555;color:#fff;padding:8px 12px;display:flex;gap:8px;align-items:center;justify-content:center;z-index:9}
 #sb input{padding:7px 10px;border-radius:8px;border:0;font:inherit;min-width:0;flex:1;max-width:260px}#sb button{background:#fff;color:#333;border:0;border-radius:8px;padding:7px 14px;font:inherit;font-weight:600;cursor:pointer}body{padding-bottom:60px}</style>
 <div id="sb"><input id="sn" placeholder="Ваше имя"><button id="ss">Отправить ответы</button></div>
-<script>(function(){const EP="",ST=r=>r.like?"Нравится":r.dislike?"Не нравится":"Нет ответа";
+<script>(function(){const EP="https://script.google.com/macros/s/AKfycbxMsVcQrT3ps5pG5SZQJDSq5DRb6wQ8GKzJ4_Y5oeGPvl0ftQSiid016FIMxU3--igpXQ/exec",ST=r=>r.like?"Нравится":r.dislike?"Не нравится":"Нет ответа";
 document.getElementById("ss").onclick=async function(){const name=document.getElementById("sn").value.trim();if(!name){alert("Напишите имя");return}
 const rows=DATA.map(i=>({n:i.n,id:i.id,status:ST(R[i.id]||{})})),body=JSON.stringify({name:name,rows:rows});
 if(!EP){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([body],{type:"application/json"}));a.download="answers_"+name+".json";a.click();return}
