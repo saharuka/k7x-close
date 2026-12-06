@@ -22,7 +22,7 @@ button:hover{border-color:#bbb}button.on{background:var(--acc);color:#fff;border
 .acts{display:flex;flex-wrap:nowrap;gap:4px;padding:5px 6px 6px}.acts button{flex:1 1 auto;padding:3px 5px;font-size:11px;white-space:nowrap;border-radius:8px}
 .empty{padding:40px 20px;color:var(--mute)}
 @media(max-width:700px){#grid{padding:4px 6px 30px;gap:6px}.views img{height:min(56vh,500px)}}
-#bgt,#exp,#imp,#count,.filters,.sub,.acts [data-f=small]{display:none}
+#bgt,#exp,#imp,#count,.filters,.sub,.acts [data-f=small],.acts [data-f=nothing]{display:none}
 header .fg{display:none}
 :root{--bg:#ececec;--card:#f7f7f7;--line:#d6d6d6;--acc:#555;--mute:#888}
 .views{background:#e4e4e4}.acts button{font-size:18px}
@@ -39,7 +39,7 @@ const DATA=[{"id": "look_009", "n": 9, "group": "Skirts", "season": "winter", "d
 const GROUPS=["Skirts", "Jeans & pants", "Sweaters & cardigans", "Longsleeves", "T-shirts & tops", "Shirts", "Jackets & coats", "Shoes", "Winter dresses", "Dancing outfit", "Ball gowns", "Sport", "Summer dresses", "Summer skirts & shorts"];
 const RUG={"Skirts": "Юбки", "Jeans & pants": "Штаны", "Sweaters & cardigans": "Свитера", "Longsleeves": "Лонгсливы", "T-shirts & tops": "Топы", "Shirts": "Рубашки и жакеты", "Jackets & coats": "Куртки и пальто", "Shoes": "Обувь", "Winter dresses": "Зимние платья", "Dancing outfit": "Для танцев", "Ball gowns": "Бальные платья", "Sport": "Спорт", "Summer dresses": "Летние платья", "Summer skirts & shorts": "Летние юбки и шорты"};
 const KEY="wardrobe.single.v1";
-let R={"look_066": {"nothing": true}, "look_011": {"like": true}, "look_141": {"like": true}, "look_147": {"like": true}, "look_073": {"like": true}, "look_205": {"like": true}, "look_154": {"nothing": true}, "look_165": {"like": true}, "look_176": {"like": true}, "look_180": {"nothing": true}, "look_183": {"like": true}, "look_027": {"like": true}, "look_052": {"like": true}, "look_055": {"dislike": true}, "look_057": {"nothing": true}, "look_060": {"small": true}, "look_063": {"like": true}, "look_106": {"like": true}, "look_089": {"nothing": true}, "look_218": {"like": true}, "look_028": {"like": true}, "look_001": {"like": true}, "look_041": {"like": true, "small": true}, "look_096": {"like": true}, "look_199": {"like": true}, "look_201": {"like": true}, "look_093": {"like": true}, "look_202": {"like": true}, "look_131": {"dislike": true}, "look_101": {"like": true}, "look_194": {"dislike": true}, "look_104": {"like": true}, "look_115": {"like": true}, "look_029": {"like": true}, "look_155": {"like": true}, "look_081": {"small": true}, "look_078": {"dislike": true}, "look_162": {"nothing": true}, "look_161": {"nothing": true}, "look_169": {"nothing": true}, "look_203": {"dislike": true, "small": true}, "look_059": {"dislike": true}, "look_058": {"dislike": true}, "look_062": {"like": true}, "look_061": {"like": true}, "look_107": {"small": true}, "look_114": {"nothing": true}, "look_030": {"nothing": true}, "look_031": {"nothing": true}, "look_032": {"nothing": true}, "look_040": {"nothing": true}, "look_204": {"dislike": true}, "look_151": {"nothing": true}, "look_002": {"like": true}, "look_186": {"small": true}, "look_094": {"dislike": true}, "look_098": {"like": true}, "look_102": {"like": true}, "look_187": {"small": true}, "look_188": {"dislike": true}, "look_117": {"small": true}, "look_065": {"nothing": true}, "look_010": {"nothing": true}, "look_146": {"nothing": true}, "look_067": {"like": true}, "look_068": {"nothing": true}, "look_069": {"small": true}, "look_071": {"small": true}, "look_072": {"dislike": true}, "look_082": {"nothing": true}, "look_084": {"dislike": true}, "look_144": {"like": true}, "look_026": {"small": true}, "look_039": {"small": true}, "look_158": {"dislike": true}, "look_159": {"like": true}, "look_163": {"nothing": true}, "look_171": {"like": true}, "look_172": {"like": true}, "look_174": {"like": true}, "look_108": {"small": true}, "look_064": {"nothing": true}};try{const s=localStorage.getItem(KEY);if(s)R=JSON.parse(s)}catch(e){}
+let R={};try{const s=localStorage.getItem(KEY);if(s)R=JSON.parse(s)}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(R))}catch(e){}};
 const get=id=>R[id]||{};
 const st={group:"All",season:"all",rf:"all"};let bg=false;
@@ -56,7 +56,7 @@ function pass(i){const r=get(i.id);
 function card(i){const r=get(i.id),c=document.createElement("div");c.className="card";
  c.innerHTML='<div class="top"><span class="num">'+i.n+'</span><h2>'+i.description+'</h2></div>'+
  '<div class="views">'+i.imgs.map(x=>'<img loading="lazy" decoding="async" src="'+(bg?x.n:x.f)+'" alt="">').join("")+'</div>'+
- '<div class="acts"><button data-f="like" title="Нравится" class="'+(r.like?"on":"")+'">❤️ Ношу постоянно</button><button data-f="dislike" title="Не нравится" class="'+(r.dislike?"on":"")+'">👎</button>'+
+ '<div class="acts"><button data-f="like" title="Нравится" class="'+(r.like?"on":"")+'">❤️</button><button data-f="dislike" title="Не нравится" class="'+(r.dislike?"on":"")+'">👎</button>'+
  '<button data-f="small" class="'+(r.small?"on":"")+'" title="Мало">📏 Мало</button><button data-f="nothing" class="'+(r.nothing?"on":"")+'" title="Не с чем носить">🚫 Не с чем надеть</button></div>';
  c.querySelectorAll(".acts button").forEach(b=>b.onclick=()=>{const o=get(i.id),f=b.dataset.f,v=!o[f];o[f]=v;
   if(v&&f==="like")o.dislike=false;if(v&&f==="dislike")o.like=false;R[i.id]=o;save();c.replaceWith(card(i))});
@@ -77,4 +77,11 @@ $("#imp").onclick=()=>$("#file").click();
 $("#file").onchange=e=>{const f=e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{try{const j=JSON.parse(rd.result),src=j.ratings||j;let n=0;
  for(const k in src){if(typeof src[k]==="object"){R[k]={like:!!src[k].like,dislike:!!src[k].dislike,small:!!src[k].small,nothing:!!src[k].nothing};n++}}save();render();alert("Загружено оценок: "+n)}catch(err){alert("Не удалось прочитать файл: "+err.message)}};rd.readAsText(f);e.target.value=""};
 render();
-</script></body></html>
+</script><style>#sb{position:fixed;left:0;right:0;bottom:0;background:#555;color:#fff;padding:8px 12px;display:flex;gap:8px;align-items:center;justify-content:center;z-index:9}
+#sb input{padding:7px 10px;border-radius:8px;border:0;font:inherit;min-width:0;flex:1;max-width:260px}#sb button{background:#fff;color:#333;border:0;border-radius:8px;padding:7px 14px;font:inherit;font-weight:600;cursor:pointer}body{padding-bottom:60px}</style>
+<div id="sb"><input id="sn" placeholder="Ваше имя"><button id="ss">Отправить ответы</button></div>
+<script>(function(){const EP="",ST=r=>r.like?"Нравится":r.dislike?"Не нравится":"Нет ответа";
+document.getElementById("ss").onclick=async function(){const name=document.getElementById("sn").value.trim();if(!name){alert("Напишите имя");return}
+const rows=DATA.map(i=>({n:i.n,id:i.id,status:ST(R[i.id]||{})})),body=JSON.stringify({name:name,rows:rows});
+if(!EP){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([body],{type:"application/json"}));a.download="answers_"+name+".json";a.click();return}
+try{await fetch(EP,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},body:body});alert("Спасибо! Ответы отправлены.")}catch(e){alert("Не получилось отправить, проверьте интернет")}}})();</script></body></html>
